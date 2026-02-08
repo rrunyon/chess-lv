@@ -1,0 +1,37 @@
+<Layouts.flash_group flash={@flash} />
+<main class="min-h-screen bg-stone-950 text-stone-100">
+  <section class="mx-auto flex max-w-2xl flex-col gap-8 px-6 py-16">
+    <header class="space-y-2">
+      <p class="text-sm uppercase tracking-[0.25em] text-lime-300">Chess LV</p>
+      <h1 class="text-4xl font-black tracking-tight">Choose your username</h1>
+      <p class="text-stone-300">
+        Create a unique player identity to enter the realtime lobby.
+      </p>
+    </header>
+
+    <.form
+      for={@form}
+      id="onboarding-form"
+      action={~p"/onboarding"}
+      method="post"
+      class="space-y-4"
+    >
+      <.input
+        field={@form[:username]}
+        type="text"
+        label="Username"
+        autocomplete="off"
+        spellcheck="false"
+        maxlength="20"
+        required
+      />
+      <.button class="w-full bg-lime-300 text-stone-900 hover:bg-lime-200">
+        Enter Lobby
+      </.button>
+    </.form>
+
+    <p class="text-xs text-stone-500">
+      Allowed: letters, numbers, underscores. Length: 3-20 characters.
+    </p>
+  </section>
+</main>
